@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcNova — Smart Calculations. Simple Experience.</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='55%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%23070d1f' stroke='url(%23g)' stroke-width='4'/%3E%3Crect x='16' y='15' width='32' height='10' rx='3' fill='url(%23g)'/%3E%3Ccircle cx='21' cy='35' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='32' cy='35' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='43' cy='35' r='3.5' fill='%23f97316'/%3E%3Ccircle cx='21' cy='46' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='32' cy='46' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='43' cy='46' r='3.5' fill='%2322c55e'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-decor__grid"></div>
+    <div class="bg-decor__orb bg-decor__orb--cyan"></div>
+    <div class="bg-decor__orb bg-decor__orb--violet"></div>
+    <div class="bg-decor__orb bg-decor__orb--blue"></div>
+
+    <span class="float-symbol float-symbol--1">+</span>
+    <span class="float-symbol float-symbol--2">&minus;</span>
+    <span class="float-symbol float-symbol--3">&times;</span>
+    <span class="float-symbol float-symbol--4">&divide;</span>
+    <span class="float-symbol float-symbol--5">%</span>
+    <span class="float-symbol float-symbol--6">+</span>
+    <span class="float-symbol float-symbol--7">&divide;</span>
+  </div>
+
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">
+          <svg
+            class="brand__svg"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="calcnova-grad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="50%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+              <linearGradient id="calcnova-screen" x1="12" y1="11" x2="36" y2="19" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="100%" stop-color="#818cf8" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M16 4H36C40.4183 4 44 7.58172 44 12V32C44 38.6274 38.6274 44 32 44H12C7.58172 44 4 40.4183 4 36V16C4 9.37258 9.37258 4 16 4Z"
+              fill="#0b132b"
+              stroke="url(#calcnova-grad)"
+              stroke-width="2.5"
+            />
+            <rect x="11" y="11" width="26" height="8" rx="3" fill="url(#calcnova-screen)" opacity="0.92" />
+            <rect x="11" y="24" width="6" height="5" rx="1.5" fill="#38bdf8" />
+            <rect x="21" y="24" width="6" height="5" rx="1.5" fill="#38bdf8" />
+            <rect x="31" y="24" width="6" height="5" rx="1.5" fill="#fb923c" />
+            <rect x="11" y="32" width="6" height="5" rx="1.5" fill="#38bdf8" />
+            <rect x="21" y="32" width="6" height="5" rx="1.5" fill="#38bdf8" />
+            <rect x="31" y="32" width="6" height="5" rx="1.5" fill="#34d399" />
+          </svg>
+        </div>
+        <h1 class="brand__name">
+          Calc<span class="brand__accent">Nova</span>
+        </h1>
+      </div>
+      <p class="brand__subtitle">Smart Calculations. Simple Experience.</p>
+
+      <div class="header-controls" role="toolbar" aria-label="Appearance and history controls">
+        <button
+          type="button"
+          id="history-toggle"
+          class="control-btn"
+          aria-expanded="false"
+          aria-controls="history-panel"
+          aria-label="Open calculation history"
+        >
+          <svg class="control-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+            <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>History</span>
+          <span id="history-count" class="control-btn__badge" hidden>0</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="control-btn control-btn--theme"
+          aria-pressed="false"
+          aria-label="Switch to Bright Mode"
+        >
+          <svg class="control-btn__icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg class="control-btn__icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span id="theme-label">Bright Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app">
+      <div class="calc-frame">
+        <section class="calculator" aria-label="CalcNova Calculator">
+          <div class="calculator__topbar">
+            <span class="calculator__badge">
+              <span class="calculator__dot" aria-hidden="true"></span>
+              Precision Engine
+            </span>
+            <span class="calculator__hint" aria-hidden="true">Keyboard Ready</span>
+          </div>
+
+          <div class="display" role="region" aria-label="Calculation display">
+            <div
+              id="previous-operand"
+              class="display__previous"
+              aria-live="off"
+            ></div>
+            <div
+              id="current-operand"
+              class="display__current"
+              aria-live="polite"
+              aria-atomic="true"
+            >0</div>
+          </div>
+
+          <div class="keypad" role="group" aria-label="Calculator keypad">
+            <button
+              type="button"
+              class="key key--clear key--span-2"
+              data-action="clear"
+              data-key="Escape"
+              aria-label="All Clear"
+            >AC</button>
+            <button
+              type="button"
+              class="key key--delete"
+              data-action="delete"
+              data-key="Backspace"
+              aria-label="Delete last digit"
+            >DEL</button>
+            <button
+              type="button"
+              class="key key--operator"
+              data-action="operator"
+              data-value="/"
+              data-key="/"
+              aria-label="Divide"
+            >&divide;</button>
+
+            <button type="button" class="key key--number" data-action="digit" data-value="7" data-key="7">7</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="8" data-key="8">8</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="9" data-key="9">9</button>
+            <button
+              type="button"
+              class="key key--operator"
+              data-action="operator"
+              data-value="*"
+              data-key="*"
+              aria-label="Multiply"
+            >&times;</button>
+
+            <button type="button" class="key key--number" data-action="digit" data-value="4" data-key="4">4</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="5" data-key="5">5</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="6" data-key="6">6</button>
+            <button
+              type="button"
+              class="key key--operator"
+              data-action="operator"
+              data-value="-"
+              data-key="-"
+              aria-label="Subtract"
+            >&minus;</button>
+
+            <button type="button" class="key key--number" data-action="digit" data-value="1" data-key="1">1</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="2" data-key="2">2</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="3" data-key="3">3</button>
+            <button
+              type="button"
+              class="key key--operator"
+              data-action="operator"
+              data-value="+"
+              data-key="+"
+              aria-label="Add"
+            >+</button>
+
+            <button
+              type="button"
+              class="key key--number key--span-2"
+              data-action="digit"
+              data-value="0"
+              data-key="0"
+            >0</button>
+            <button
+              type="button"
+              class="key key--number"
+              data-action="decimal"
+              data-value="."
+              data-key="."
+              aria-label="Decimal point"
+            >.</button>
+            <button
+              type="button"
+              class="key key--equals"
+              data-action="equals"
+              data-key="Enter"
+              aria-label="Equals"
+            >=</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Designed with HTML, CSS &amp; JavaScript</p>
+    </footer>
+  </div>
+
+  <div id="history-backdrop" class="history-backdrop" hidden></div>
+
+  <aside
+    id="history-panel"
+    class="history-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="history-title"
+    aria-hidden="true"
+  >
+    <div class="history-panel__header">
+      <div class="history-panel__title-wrap">
+        <svg class="history-panel__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+          <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h2 id="history-title" class="history-panel__title">Calculation History</h2>
+      </div>
+      <div class="history-panel__actions">
+        <button
+          type="button"
+          id="clear-history-btn"
+          class="history-action-btn history-action-btn--danger"
+          aria-label="Clear calculation history"
+        >Clear</button>
+        <button
+          type="button"
+          id="history-close"
+          class="history-close-btn"
+          aria-label="Close history panel"
+        >&times;</button>
+      </div>
+    </div>
+
+    <div id="history-confirm" class="history-confirm" hidden>
+      <p class="history-confirm__text">Clear all saved calculations?</p>
+      <div class="history-confirm__buttons">
+        <button type="button" id="confirm-clear-cancel" class="history-confirm__btn">Cancel</button>
+        <button type="button" id="confirm-clear-yes" class="history-confirm__btn history-confirm__btn--danger">Clear All</button>
+      </div>
+    </div>
+
+    <div class="history-panel__body">
+      <div id="history-empty" class="history-empty">
+        <svg class="history-empty__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+          <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <p class="history-empty__title">No calculations yet</p>
+        <p class="history-empty__desc">Your completed calculations will appear here so you can review or reuse any result.</p>
+      </div>
+      <ul id="history-list" class="history-list" aria-label="Saved calculations"></ul>
+    </div>
+  </aside>
+</body>
+</html>
